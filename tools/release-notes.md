@@ -1,5 +1,7 @@
 Local split screen for Bomb Rush Cyberfunk, up to four players, with new versus modes.
 
+**On Linux or SteamOS? Use [Janus Split Screen](https://janus-split-screen.org): there is nothing to download from here.**
+
 ## Install
 
 First, on every system: download the **SplitScreen zip** below (not "Source code"), **unpack it**, and **close the game and Steam**.
@@ -9,8 +11,7 @@ First, on every system: download the **SplitScreen zip** below (not "Source code
 - If Windows says it protected your PC: **More info**, then **Run anyway**.
 
 ### Linux and Steam Deck
-- Easiest: use [Janus Split Screen](https://janus-split-screen.org) instead of the zip.
-- Otherwise double click **Install on Linux** (on a Steam Deck, in desktop mode).
+- Without Janus: double click **Install on Linux** (on a Steam Deck, in desktop mode).
 - If that doesn't start, open a terminal in the unpacked folder and run `bash install_linux.sh`
 
 ### Mac
