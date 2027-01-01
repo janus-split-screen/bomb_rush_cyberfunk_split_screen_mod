@@ -18,16 +18,6 @@ First, on every system: download the **SplitScreen zip** below (not "Source code
 - Double click **`install_mac.command`**.
 - If macOS refuses to open it: right click it, then **Open**. On newer macOS: **System Settings > Privacy & Security > Open Anyway**.
 
-## Play
-- Start the game from Steam and choose **Split screen** in the main menu.
-- Each extra player presses **Start** on their controller.
-
-## Update or remove
-- Update: run the installer from the newer zip.
-- Remove on Windows: run `install_windows.bat -Uninstall` in a command prompt.
-- Remove on Linux: `bash install_linux.sh --uninstall`
-- Remove on Mac: `bash install_mac.command --uninstall`
-
 ## Play online (Windows and Linux)
 - Install the mod as above, and start the game once from Steam.
 - Download [Retrocycles](https://store.steampowered.com/app/1306180/) on Steam (free).
