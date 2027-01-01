@@ -1,5 +1,6 @@
 // Bomb Rush Cyberfunk - Unity 2021.3 (Mono), Proton. The game has no multiplayer; co-op comes from the
-// Split Screen mod in payload/ (its own project): up to 4 players in ONE game (Game.localMultiplayer),
+// Split Screen mod, which is downloaded from its repository
+// (newest release): up to 4 players in ONE game (Game.localMultiplayer),
 // which gets every player's controller and splits the screen itself.
 //
 // - Janus's own BepInEx loads the mod, in the per-session mirror: the Steam install is never written.
@@ -24,10 +25,47 @@ Game.isolation = "full";
 Game.borderless = false;
 Game.steamInput = false;
 Game.goldberg = true;
-Game.bepinexPlugins = ["SplitScreen.dll"];
+// Put there by onMirrorReady, before Janus installs BepInEx and the plugin.
+Game.bepinexPlugins = ["~/.local/share/janus/mods/1353230/split-screen/SplitScreen.dll"];
 Game.mirrorExclude = ["BepInEx", "winhttp.dll", "doorstop_config.ini", ".doorstop_version", "changelog.txt"];
 Game.hostPlayer = 1;
 Game.hostNote = "The story is saved in this profile";
+
+// --- The mod: the newest release of its repository -------------------------------
+// Looked up at every launch and kept in ~/.local/share/janus/mods/; offline, the one from last time is used.
+const REPO = "janus-split-screen/bomb_rush_cyberfunk_split_screen_mod";
+const modDir = ctx => ctx.profilesDir.replace(/\/profiles\/?$/, "") + `/mods/${ctx.appid}/split-screen`;
+
+// The newest release: {tag, to(path): downloads its SplitScreen.dll}.
+function newest() {
+  const r = Janus.fetchJson(`https://api.github.com/repos/${REPO}/releases/latest`, {timeout: 10});
+  const a = r.assets.find(a => a.name === "SplitScreen.dll");
+  const opts = {label: "Split Screen " + r.tag_name}, sha = (a.digest || "").replace(/^sha256:/, "");
+  if (sha) opts.sha256 = sha;
+  return {tag: r.tag_name, to: p => Janus.download(a.browser_download_url, p, opts)};
+}
+
+function fetchMod(ctx) {
+  const dir = modDir(ctx), current = `${dir}/current.txt`, dll = `${dir}/SplitScreen.dll`;
+  const have = Janus.exists(current) && Janus.exists(dll) ? Janus.readFile(current).trim() : "";
+  try {
+    const r = newest();
+    if (r.tag !== have) {
+      const tmp = `${dir}/download.dll`;
+      Janus.mkdir(dir);
+      r.to(tmp);
+      Janus.copy(tmp, dll);
+      Janus.remove(tmp);
+      Janus.writeFile(current, r.tag + "\n");
+      Janus.log(`Split Screen ${r.tag} downloaded`);
+    }
+  } catch (e) {
+    if (!have)
+      throw new Error(`The Split Screen mod couldn't be downloaded from github.com/${REPO}: ${e.message} ` +
+                      "Check the internet connection.");
+    Janus.warn(`Couldn't look for a newer Split Screen mod; using ${have}.`);
+  }
+}
 
 Janus.addOption("start", {
   label: "Start with",
@@ -214,7 +252,10 @@ Game.onGameResolved = function (info) {
                 "Steam then sets up Proton for it, which Janus needs.");
 };
 
-Game.onMirrorReady = keepOptions;
+Game.onMirrorReady = function (ctx) {
+  fetchMod(ctx);
+  keepOptions(ctx);
+};
 
 Game.play = function (ctx) {
   importSave(ctx);

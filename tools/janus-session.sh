@@ -16,9 +16,11 @@ H=$DEV/janus-home; mkdir -p "$H/.local/share" "$H/.config/janus/games"; ln -sfn 
 # Proton wants Steam's client library, but there is no running Steam to be found (no pipe, no pid).
 mkdir -p "$H/.steam"; ln -sfn "$STEAM" "$H/.steam/steam"; ln -sfn "$STEAM" "$H/.steam/root"; ln -sfn "$STEAM/linux64" "$H/.steam/sdk64"; ln -sfn "$STEAM/linux32" "$H/.steam/sdk32"
 G=$H/.config/janus/games/bomb-rush-cyberfunk; rm -rf -- "$G"; cp -r "$HERE/../janus/bomb-rush-cyberfunk" "$G"
+# There is no network inside, so the handler takes the mod it "downloaded last time": the one in the dev copy.
+M=$H/.local/share/janus/mods/1353230/split-screen; mkdir -p "$M"; cp "$DEV/game/BepInEx/plugins/SplitScreen.dll" "$M/"; echo dev > "$M/current.txt"
 if [ -z "${PLAIN:-}" ]; then
-  cp "$DEV/game/BepInEx/plugins/SplitScreenHarness.dll" "$G/payload/"
-  sed -i 's/^Game.bepinexPlugins = .*/Game.bepinexPlugins = ["SplitScreen.dll", "SplitScreenHarness.dll"];/' "$G/handler.js"
+  mkdir -p "$G/payload"; cp "$DEV/game/BepInEx/plugins/SplitScreenHarness.dll" "$G/payload/"
+  sed -i 's/^\(Game.bepinexPlugins = \[.*\)\];/\1, "SplitScreenHarness.dll"];/' "$G/handler.js"
   export BRCSS_PORT=47950 BRCSS_REAL=1
 fi
 python3 "$HERE/janus_pads.py" "$RUN/pads" "$(($(tr -dc , <<< "$PLAYERS" | wc -c) + 1 + ${SPARES:-0}))" & PADS=$!
