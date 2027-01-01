@@ -1,0 +1,10 @@
+bin/
+obj/
+*.log
+*.user
+.vs/
+# Never commit game files
+*.dll
+dist/
+tools/local.env
+ref/

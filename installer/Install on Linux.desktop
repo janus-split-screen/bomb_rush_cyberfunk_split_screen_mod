@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Install Split Screen (Linux)
+Comment=Install the Split Screen mod for Bomb Rush Cyberfunk
+Icon=system-software-install
+Terminal=true
+Exec=bash -c "bash \\"\\$(dirname \\"\\$1\\")/install_linux.sh\\" --pause" install %k

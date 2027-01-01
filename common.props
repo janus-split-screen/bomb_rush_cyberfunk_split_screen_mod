@@ -1,0 +1,26 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <BrcPath Condition="'$(BrcPath)' == ''">$(HOME)/.local/share/brc_dev/game</BrcPath>
+    <Managed>$(BrcPath)/Bomb Rush Cyberfunk_Data/Managed</Managed>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <NoWarn>$(NoWarn);CS0436;MSB3277;CS0649</NoWarn>
+    <DebugType>embedded</DebugType>
+    <PathMap>$(MSBuildThisFileDirectory)=/src/</PathMap>
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+    <DefineConstants Condition="'$(Package)' == 'true'">$(DefineConstants);PACKAGE</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <PackageReference Include="Krafs.Publicizer" Version="2.2.1" PrivateAssets="all" />
+    <Publicize Include="Assembly-CSharp" IncludeCompilerGeneratedMembers="false" IncludeVirtualMembers="false" />
+    <Reference Include="Assembly-CSharp;Assembly-CSharp-firstpass;Rewired_Core;Unity.TextMeshPro;Unity.Postprocessing.Runtime;Unity.Timeline;DOTween;com.rlabrecque.steamworks.net;netstandard" HintPath="$(Managed)/%(Identity).dll" Private="false" />
+    <Reference Include="UnityEngine;UnityEngine.CoreModule;UnityEngine.PhysicsModule;UnityEngine.AudioModule;UnityEngine.AnimationModule;UnityEngine.AIModule;UnityEngine.DirectorModule;UnityEngine.IMGUIModule;UnityEngine.InputLegacyModule;UnityEngine.ParticleSystemModule;UnityEngine.ScreenCaptureModule;UnityEngine.ImageConversionModule;UnityEngine.UI;UnityEngine.UIModule;UnityEngine.TextRenderingModule" HintPath="$(Managed)/%(Identity).dll" Private="false" />
+    <Reference Include="BepInEx;0Harmony;MonoMod.RuntimeDetour;MonoMod.Utils" HintPath="$(BrcPath)/BepInEx/core/%(Identity).dll" Private="false" />
+  </ItemGroup>
+</Project>
