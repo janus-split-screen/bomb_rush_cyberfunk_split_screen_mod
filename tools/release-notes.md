@@ -24,6 +24,3 @@ First, on every system: download the **SplitScreen zip** below (not "Source code
 - Download [Retrocycles](https://store.steampowered.com/app/1306180/) on Steam (free).
 - Open the `remote-play` folder and run `remote-play.cmd` (Windows) or `remote-play.sh` (Linux).
 - Press **Shift+Tab**, pick a friend and choose **Remote Play Together**.
-
----
-The other files are for Janus: its handler (`bomb-rush-cyberfunk-janus`) and `SplitScreen.dll`, which the handler downloads by itself.
